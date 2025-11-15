@@ -36,8 +36,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       });
       
       const { token, user } = response.data;
-      
-      // Store in AsyncStorage
+
       await AsyncStorage.setItem('auth_token', token);
       await AsyncStorage.setItem('user', JSON.stringify(user));
       
@@ -62,8 +61,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       });
       
       const { token, user } = response.data;
-      
-      // Store in AsyncStorage
+
       await AsyncStorage.setItem('auth_token', token);
       await AsyncStorage.setItem('user', JSON.stringify(user));
       
@@ -110,6 +108,16 @@ export const useAuthStore = create<AuthState>((set) => ({
     } catch (error) {
       console.error('Failed to load stored auth:', error);
       set({ isLoading: false });
+    }
+  },
+
+  // ⭐ NEW FUNCTION ADDED HERE ⭐
+  initializeUser: () => {
+    const state = useAuthStore.getState();
+    if (state.user) {
+      console.log("User initialized:", state.user.name);
+    } else {
+      console.log("No user to initialize");
     }
   },
 }));
