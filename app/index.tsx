@@ -16,7 +16,7 @@ import { useAuthStore } from '../store/authStore';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { initializeUser } = useAuthStore();
+  const {initializeUser } = useAuthStore();
   const { isAuthenticated, isLoading, loadStoredAuth, user } = useAuthStore();
   const [screenReaderEnabled, setScreenReaderEnabled] = useState(false);
 
